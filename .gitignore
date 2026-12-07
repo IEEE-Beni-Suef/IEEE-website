@@ -12,3 +12,10 @@
 /out/
 /dist/
 /.vite/
+# Local junk
+*.cpuprofile
+ts_error*.txt
+
+# npm is the package manager (Dockerfile uses npm ci)
+yarn.lock
+.yarn/

@@ -46,7 +46,7 @@
 
 ## 1. ملفات تتمسح
 
-### 1.أ زبالة في الـ repo (من غير أي تأثير على الموقع)
+### 1.أ زبالة في الـ repo (من غير أي تأثير على الموقع) ✅ اتمسحت في المرحلة 0
 
 | الملف | السبب |
 |---|---|
@@ -61,6 +61,9 @@
 ### 1.ب كود ميت: 28 ملف (2,634 سطر)
 
 > اتحدّث بعد المرحلة 1: الـ 2 skeletons بتوع MUI اتمسحوا، و `home/About.tsx` انضاف للقايمة (الـ home كان بيعمله import من غير ما يعرضه، والـ import ده اتشال).
+>
+> ✅ **المرحلة 0 مسحت 13 ملف** من دول: `ArticleModal` و `UserModal` و `CommitteeModal` و `AuthIllustration` والـ 4 كروت بتوع `Dashboard/` والـ 2 كروت بتوع `categories/` و `data/index.ts` والـ 2 barrel files.
+> **فاضل** (مستني قرار أو ليه استخدام قدام): `OurImpact/*` و `home/About.tsx` (قرار)، و `ThemeToggle` و `types/store.d.ts` (قرار الـ dark mode)، و `UpdateDatesModal` و `UpdateKeywordsModal` و `RenameEventModal` (`EditEventModal` بيعدل الاسم بس، فدول features لسه متوصلتش)، و `ProgressSteps` (هيتنقل لـ `ui/StepProgress`).
 
 | الملف | سطور | ملاحظة |
 |---|---|---|
@@ -87,7 +90,7 @@
 `routes/protected/dashboard.tasks.tsx` و `dashboard.settings.tsx` و `components/Tasks/*` (11 ملف). الـ routes بتاعتهم متعلقة في `routes.ts` والـ sidebar.
 **الاقتراح:** اعملوا لهم git tag (`parked/tasks-settings`) وامسحوهم من `master`، وارجعولهم لما الـ backend يبقى جاهز.
 
-### 1.د صور مش مستخدمة: 8 ملفات (7.1 MB)
+### 1.د صور مش مستخدمة: 8 ملفات (7.1 MB) ✅ اتمسحت في المرحلة 0
 
 `heroBg2.png` (2.8 MB) و `heroBg3.png` (3.4 MB) و `heroImage2.png` و `heroImage3.png` و `heroImage4.png` و `FHeroImage_trimmed.png` و `public/Creativa.jpg` و `public/custom_auth_illustration.svg`.
 
@@ -454,11 +457,12 @@ route("events", "pages/dashboard/events/EventsLayout.tsx", [   // فيه الـ 
                                       │   بالتوازي                   │
 ```
 
-### المرحلة 0: تنظيف (PR واحد، حوالي ساعة، شخص واحد)
+### المرحلة 0: تنظيف ✅ خلصت ما عدا القرارات (2026-12-07)
 
-- [ ] امسحوا الزبالة (1.أ) والكود الميت (1.ب) والصور المش مستخدمة (1.د).
+- [x] امسحوا الزبالة (1.أ) والكود الميت (1.ب) والصور المش مستخدمة (1.د).
+  - فاضل: الملفات الميتة اللي مستنية قرار (شوف الملاحظة في 1.ب).
 - [ ] قرروا في الملفات المتوقفة (1.ج).
-- [ ] حدّثوا الـ `.gitignore`.
+- [x] حدّثوا الـ `.gitignore`.
 
 ### المرحلة 1: مكاسب الأداء السريعة ✅ خلصت (2026-12-07)
 

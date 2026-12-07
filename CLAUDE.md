@@ -15,7 +15,7 @@ npm run start      # serve build/server/index.js
 npm run typecheck  # react-router typegen && tsc — the only automated check
 ```
 
-There is no test suite and no linter configured. `npm run typecheck` is the verification step; it currently passes cleanly (`ts_errors.txt` / `ts_error.txt` in the repo root are stale snapshots, not current output). Both `package-lock.json` and `yarn.lock` exist, but use npm: the Dockerfile uses `npm ci` and `yarn.lock` is stale.
+There is no test suite and no linter configured. `npm run typecheck` is the verification step; it currently passes cleanly. Use npm (the Dockerfile uses `npm ci`); `yarn.lock` is gitignored.
 
 ## Architecture
 
@@ -29,8 +29,6 @@ There is no test suite and no linter configured. `npm run typecheck` is the veri
 1. `app/config/apiClient.ts` — Axios instance. Base URL is `/api` in dev (proxied by `vite.config.ts` to `ieee.runasp.net`, avoiding CORS) and the absolute URL in prod. Request interceptor attaches `Bearer` from the `access_token` cookie; response interceptor handles 401 by refreshing via `/Account/refresh` with a queue for concurrent requests, and on failure clears auth and redirects via `navigationService` (`app/utils/navigation.ts`, initialized by `useNavigationInit` in root so non-React code can navigate).
 2. `app/lib/api.ts` — all raw endpoint functions. Each follows the same try/catch pattern that rethrows `new Error(error.response?.data.message || fallback)`. Backend responses are inconsistently shaped (.NET `$values`, nested `data`, `items`, …) — use `extractArrayData<T>()` when reading lists. The AI chatbot also lives here, calling the Gradio space `amrhassank/IEEE_AI_ChatBot` via a dynamic `import("@gradio/client")`.
 3. `app/hooks/useApi.ts` — TanStack Query `useQuery`/`useMutation` wrappers for every entity; mutations invalidate the relevant query keys (`["users"]`, `["committees"]`, `["categories"]`, …). Domain-specific hook files (`useArticleManagement`, `useEventsAndCategories`, etc.) sit alongside it. Default `staleTime` is 5 min, `retry: 1` (`app/config/queryClient.ts`).
-
-The top-level `hooks/`, `services/`, and `pages/` directories are legacy re-export shims / unused leftovers; real code lives under `app/`.
 
 **Auth:** tokens and `user_id` are stored in plain cookies (`access_token`, `refresh_token`, `user_id`) by `saveAuth`/`clearAuth` in `app/hooks/useAuth.ts`. `useAuth()` uses a module-level listener set to sync across components and fetches the current user with query key `["user", userId]`. `app/components/ProtectedRoute.tsx` redirects unauthenticated users to `/login` and accepts an optional `allowedRoles` array.
 
@@ -48,7 +46,7 @@ The top-level `hooks/`, `services/`, and `pages/` directories are legacy re-expo
 
 **Forms:** react-hook-form + Zod; all schemas live in `app/utils/schemas.ts` and API payload types are often `z.infer<typeof someSchema>`. Reusable field components are in `app/components/form/`. Multipart endpoints (committees, articles, sponsors) build `FormData` manually.
 
-**Styling:** Tailwind CSS v4 via `@tailwindcss/vite`, configured CSS-first in `app/app.css` (`@import "tailwindcss"` plus design tokens like `--color-primary-normal: #5A10A5`, secondary, tertiary scales). `tailwind.config.ts` is a v3-style leftover and is **not loaded** (no `@config` directive, and its `content` points at a nonexistent `./src`). Animations use framer-motion (excluded from Vite `optimizeDeps` on purpose — see comment in `vite.config.ts`), carousels use Swiper. MUI/Emotion were removed; build small widgets with Tailwind instead.
+**Styling:** Tailwind CSS v4 via `@tailwindcss/vite`, configured CSS-first in `app/app.css` (`@import "tailwindcss"` plus design tokens like `--color-primary-normal: #5A10A5`, secondary, tertiary scales). Animations use framer-motion (excluded from Vite `optimizeDeps` on purpose — see comment in `vite.config.ts`), carousels use Swiper. MUI/Emotion were removed; build small widgets with Tailwind instead.
 
 **Font:** Montserrat is self-hosted from `@fontsource-variable/montserrat` through `@font-face` rules in `app/index.css`. They register the family as `"Montserrat"` (not fontsource's `"Montserrat Variable"`) because many inline styles use that name; `root.tsx` preloads the latin file.
 
@@ -60,5 +58,5 @@ The top-level `hooks/`, `services/`, and `pages/` directories are legacy re-expo
 
 - `API_MAP.md` — backend endpoint inventory.
 - `ARCHITECTURE.md`, `DATAFLOW.md`, `GRAPH.md` — architecture/dataflow write-ups (mostly accurate; role IDs are wrong as noted above).
-- `docs/project-structure.md` — the target folder structure and conventions (Arabic); `docs/refactor-plan.md` — the phased migration checklist with measured numbers (Phase 1, performance quick wins, is done).
+- `docs/project-structure.md` — the target folder structure and conventions (Arabic); `docs/refactor-plan.md` — the phased migration checklist with measured numbers (Phases 0 and 1 are done, except items waiting on team decisions).
 - `docs/` — also role permissions, decision trees, UI/UX mockups.
