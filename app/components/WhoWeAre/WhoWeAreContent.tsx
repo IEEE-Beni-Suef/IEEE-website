@@ -1,5 +1,5 @@
 import React from "react";
-import WhoWeAreImage from "~/assets/images/WhoWeAreImage.jpg";
+import WhoWeAreImage from "~/assets/images/home/who-we-are.webp";
 
 export interface WhoWeAreContentProps {
   title?: string;
@@ -168,6 +168,10 @@ export const WhoWeAreContent: React.FC<WhoWeAreContentProps> = ({
           <img
             src={imageSrc}
             alt="IEEE Beni-Suef Community"
+            width={1200}
+            height={900}
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto max-h-[420px] object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
           />
 

@@ -10,6 +10,8 @@ import { useMutation } from "@tanstack/react-query";
 import { loginApi } from "~/lib/api";
 import { saveAuth } from "~/hooks/useAuth";
 import { DashboardIllustration } from "~/components/DashboardIllustration";
+import logoLight from "~/assets/brand/ieee-bns-logo-light.png";
+import logoDark from "~/assets/brand/ieee-bns-logo-dark.png";
 
 export function meta({}: MetaArgs) {
   return [
@@ -92,8 +94,10 @@ const Login = () => {
         {/* Top Logo */}
         <div className="relative z-10 flex items-center gap-3 mb-8">
           <img
-            src="/IEEE BNS LIGHT.png"
+            src={logoLight}
             alt="IEEE BSU Logo"
+            width={44}
+            height={44}
             className="h-10 w-auto object-contain"
           />
           <div>
@@ -179,8 +183,10 @@ const Login = () => {
           <div className="text-center mb-6">
             <div className="flex items-center justify-center gap-3 mb-3">
               <img
-                src="/IEEE BNS DARK .png"
+                src={logoDark}
                 alt="IEEE BSU Logo"
+                width={52}
+                height={52}
                 className="h-10 w-auto object-contain"
               />
               <div className="text-left">

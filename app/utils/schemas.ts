@@ -1,4 +1,6 @@
-import z, { email } from "zod";
+// Namespace import on purpose: the default import (`import z from "zod"`) bundles
+// Zod's error messages for every locale (~165 KB extra).
+import * as z from "zod";
 
 export const registerSchema = z.object({
   firstName: z.string().min(1, { message: "First name is required" }),

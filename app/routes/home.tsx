@@ -1,150 +1,39 @@
-import {
-  Section,
-  SectionHeader,
-  SectionTitle,
-  SectionSubtitle,
-} from "../components/ui/Section";
-import { Card } from "../components/ui/Card";
-import { Button } from "../components/ui/Button";
-import { ArticleDisplay } from "../components/ArticleDisplay";
-import { useAllArticles } from "../hooks/useApi";
+import type { MetaArgs } from "react-router";
 
-import { Link, type MetaArgs } from "react-router";
-import type { Article, Committee } from "../types";
-import {
-  Users,
-  Calendar,
-  Wrench,
-  Handshake,
-  ArrowRight,
-  Rocket,
-  ChartNoAxesCombined,
-  BookOpen,
-  ChevronRight,
-  ChevronLeft,
-  MapPin,
-  Mail,
-  Facebook,
-  Linkedin,
-  Github,
-} from "lucide-react";
-import { useState } from "react";
-import Commitees from "../routes/commitees";
-import Logo from "~/components/ui/Logo";
-import { property } from "zod";
-import SponsersSection from "~/components/Sponsors/SponserSection";
-
-import toast from "react-hot-toast";
-
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/constants/site";
 import HeroSection from "../components/home/HeroSection";
 import WhoWeAreSection from "../components/WhoWeAre/WhoWeAreSection";
 import OurJourneySection from "../components/OurJourney/OurJourneySection";
 import AchievementsSection from "../components/Achievements/AchievementsSection";
 import AmbassadorsSection from "../components/Ambassadors/AmbassadorsSection";
-import WebsiteTeamSection from "../components/WebsiteTeam/WebsiteTeamSection";
-import OurCommunitySection from "../components/OurCommunity/OurCommunitySection";
 import Events from "../components/home/Events";
-import About from "../components/home/About";
-import Footer from "../components/home/Footer";
+import OurCommunitySection from "../components/OurCommunity/OurCommunitySection";
+import Commitees from "../routes/commitees";
+import WebsiteTeamSection from "../components/WebsiteTeam/WebsiteTeamSection";
 import HighBoardSection from "../components/home/HighBoardSection";
-
 import Sponsers from "./sponsors";
+import Footer from "../components/home/Footer";
+
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export function meta({}: MetaArgs) {
   return [
-    { title: "IEEE BNS - Beni Suef University Student Branch" },
-    {
-      name: "description",
-      content:
-        "Join IEEE BNS - Connecting students with technology, innovation, and professional development opportunities in electrical engineering and related fields.",
-    },
-    {
-      property: "og:title",
-      content: "IEEE BNS - Beni Suef University Student Branch",
-    },
-    {
-      property: "og:description",
-      content:
-        "Join IEEE BNS - Connecting students with technology, innovation, and professional development opportunities in electrical engineering and related fields.",
-    },
-    {
-      property: "og:image",
-      content: "https://ieee-mangment.vercel.app/og-image.jpg",
-    },
-    {
-      name: "twitter:title",
-      content: "IEEE BNS - Beni Suef University Student Branch",
-    },
-    {
-      name: "twitter:description",
-      content:
-        "Join IEEE BNS - Connecting students with technology, innovation, and professional development opportunities in electrical engineering and related fields.",
-    },
-    {
-      name: "twitter:image",
-      content: "https://ieee-mangment.vercel.app/og-image.jpg",
-    },
+    { title: SITE_NAME },
+    { name: "description", content: SITE_DESCRIPTION },
+    { property: "og:title", content: SITE_NAME },
+    { property: "og:description", content: SITE_DESCRIPTION },
+    { property: "og:image", content: OG_IMAGE },
+    { name: "twitter:title", content: SITE_NAME },
+    { name: "twitter:description", content: SITE_DESCRIPTION },
+    { name: "twitter:image", content: OG_IMAGE },
   ];
 }
 
 export default function Home() {
-  const { data: articles, isLoading, error } = useAllArticles();
-
-  const statistics = [
-    { label: "Active Members", value: "250+", icon: Users },
-    { label: "Events Organized", value: "50+", icon: Calendar },
-    { label: "Technical Workshops", value: "30+", icon: Wrench },
-    { label: "Industry Partnerships", value: "15+", icon: Handshake },
-    {
-      label: "Social Media Reach",
-      value: "12,000+",
-      icon: ChartNoAxesCombined,
-    },
-  ];
-  const [currentPage, setCurrentPage] = useState(1);
-  const articlesPerPage = 3;
-
-  // Filter articles to show only those
-  const filteredArticles = Array.isArray(articles)
-    ? articles.filter((article: Article) => article.categoryName !== "Events")
-    : [];
-
-  // Calculate pagination
-  // const totalPages = articles? Math.ceil(articles.length / articlesPerPage): 0;
-  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
-  const startIndex = (currentPage - 1) * articlesPerPage;
-  const endIndex = startIndex + articlesPerPage;
-  // const currentArticles = articles ? articles.slice(startIndex, endIndex) : [];
-  const currentArticles = filteredArticles.slice(startIndex, endIndex);
-
-  const nextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
-
-  const prevPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
-
-  const getVisiblePages = (currentPage: number, totalPages: number) => {
-    if (totalPages <= 5)
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    const pages: (number | string)[] = [];
-    if (currentPage > 3) pages.push(1, "...");
-    const start = Math.max(1, currentPage - 1);
-    const end = Math.min(totalPages, currentPage + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-    if (currentPage < totalPages - 2) pages.push("...", totalPages);
-    return pages;
-  };
-
   return (
     <>
       <HeroSection />
-      
+
       <WhoWeAreSection />
 
       <OurJourneySection />

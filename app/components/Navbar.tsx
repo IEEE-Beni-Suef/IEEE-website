@@ -5,6 +5,8 @@ import type { RootState } from "../store/store";
 import { useAuth, clearAuth } from "../hooks/useAuth";
 import { motion } from "framer-motion";
 import { useIntro } from "../context/IntroContext";
+import logoLight from "~/assets/brand/ieee-bns-logo-light.png";
+import logoDark from "~/assets/brand/ieee-bns-logo-dark.png";
 import {
   Menu,
   X,
@@ -127,8 +129,10 @@ const Navbar = () => {
           <Link to="/" className="flex items-center space-x-3 group">
             <figure className="h-[60px] sm:h-[70px] flex items-center justify-center p-1">
               <img
-                src={isScrolled ? "/IEEE BNS DARK .png" : "/IEEE BNS LIGHT.png"}
+                src={isScrolled ? logoDark : logoLight}
                 alt="IEEE Beni-Suef Student Branch"
+                width={52}
+                height={52}
                 className="h-12 sm:h-14 w-auto object-contain transition-all duration-300 group-hover:scale-105"
               />
             </figure>

@@ -1,11 +1,11 @@
 
 import React from 'react';
 
-import chairman from "../../assets/images/highBoard/chairman.png"
-import viceChairman from "../../assets/images/highBoard/viceChairman.png"
-import webmaster from "../../assets/images/highBoard/webmaster.png"
-import treasure from "../../assets/images/highBoard/treasure.png"
-import secretary from "../../assets/images/highBoard/secretary.png"
+import chairman from "~/assets/images/high-board/chairman.webp"
+import viceChairman from "~/assets/images/high-board/vice-chairman.webp"
+import webmaster from "~/assets/images/high-board/webmaster.webp"
+import treasure from "~/assets/images/high-board/treasurer.webp"
+import secretary from "~/assets/images/high-board/secretary.webp"
 
 export interface SocialLinks {
   linkedin?: string;
@@ -82,6 +82,7 @@ const MemberCard: React.FC<{ member: BoardMember }> = ({ member }) => (
       alt={`${member.name} - ${member.role}`}
       className="absolute inset-0 w-full h-full object-cover object-top"
       loading="lazy"
+      decoding="async"
     />
 
     {/* Dark Gradient Overlay for Text Readability */}

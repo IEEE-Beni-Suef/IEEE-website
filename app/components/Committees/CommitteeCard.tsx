@@ -2,18 +2,18 @@ import { useState } from "react";
 import { MoveRight } from "lucide-react";
 import type { Committee } from "~/types";
 
-import aiImg from "~/assets/images/Committees/AI.png";
-import astronomyImg from "~/assets/images/Committees/Astronomy.png";
-import backendImg from "~/assets/images/Committees/Backend.png";
-import cyberSecurityImg from "~/assets/images/Committees/CyberSecurity.png";
-import dataAnalysisImg from "~/assets/images/Committees/DataAnalysis.png";
-import entrepreneurshipImg from "~/assets/images/Committees/Entrepreneurship.png";
-import frontendImg from "~/assets/images/Committees/Frontend.png";
-import generalImg from "~/assets/images/Committees/General.png";
-import graphicDesignImg from "~/assets/images/Committees/GraphicDesign.png";
-import hrImg from "~/assets/images/Committees/HR.png";
-import prImg from "~/assets/images/Committees/PR.png";
-import socialMediaImg from "~/assets/images/Committees/SocialMedia.png";
+import aiImg from "~/assets/images/committees/ai.webp";
+import astronomyImg from "~/assets/images/committees/astronomy.webp";
+import backendImg from "~/assets/images/committees/backend.webp";
+import cyberSecurityImg from "~/assets/images/committees/cyber-security.webp";
+import dataAnalysisImg from "~/assets/images/committees/data-analysis.webp";
+import entrepreneurshipImg from "~/assets/images/committees/entrepreneurship.webp";
+import frontendImg from "~/assets/images/committees/frontend.webp";
+import generalImg from "~/assets/images/committees/general.webp";
+import graphicDesignImg from "~/assets/images/committees/graphic-design.webp";
+import hrImg from "~/assets/images/committees/hr.webp";
+import prImg from "~/assets/images/committees/pr.webp";
+import socialMediaImg from "~/assets/images/committees/social-media.webp";
 
 interface IProps {
   committee: Committee;
@@ -63,6 +63,7 @@ const CommitteeCard = ({ committee }: IProps) => {
           alt={`${name} image`}
           onError={handleImageError}
           loading="lazy"
+          decoding="async"
         />
       </div>
 

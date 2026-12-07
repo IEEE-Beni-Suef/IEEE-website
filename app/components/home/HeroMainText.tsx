@@ -1,16 +1,9 @@
-import React from "react";
 import { Link } from "react-router";
-import { motion } from "framer-motion";
 import { Compass, UserPlus } from "lucide-react";
 
 export default function HeroMainText() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center text-center gap-7 pt-[40px] sm:pt-[50px] md:pt-[60px] pb-4 px-4"
-    >
+    <div className="w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center text-center gap-7 pt-[40px] sm:pt-[50px] md:pt-[60px] pb-4 px-4 animate-[slideInUp_0.8s_ease-out_both] motion-reduce:animate-none">
       {/* Main Title & Subtitles */}
       <div className="space-y-6 max-w-5xl mx-auto">
         <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[88px] font-black tracking-tight leading-[1.1]">
@@ -74,6 +67,6 @@ export default function HeroMainText() {
           <span>Try Our Dashboard</span>
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }

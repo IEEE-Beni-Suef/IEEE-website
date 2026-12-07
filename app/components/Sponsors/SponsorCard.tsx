@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { txtSlicer } from "~/utils/utile";
 import { Pencil, Trash2 } from "lucide-react";
+import socialMediaImg from "~/assets/images/committees/social-media.webp";
 
 interface IProps {
   id: number;
@@ -14,7 +15,8 @@ interface IProps {
   children?: ReactNode;
 }
 
-const DEFAULT_IMAGE = "/SocialMedia.png";
+// Same picture as before (it used to be a 5 MB copy in public/), now the optimized one.
+const DEFAULT_IMAGE = socialMediaImg;
 
 const SponsorCard = ({
   description,
@@ -68,6 +70,7 @@ const SponsorCard = ({
           alt={title}
           onError={handleImageError}
           loading="lazy"
+          decoding="async"
         />
       </div>
 

@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Cpu, Users, Rocket, ArrowRight } from 'lucide-react';
 
-import heroBg1 from "../../assets/images/heroBg1.png";
+import heroBg1 from "~/assets/images/home/about-ieee-bg.webp";
 
 // ── Deterministic pseudo-random helper (no external lib needed) ──────────────
 // Uses a simple LCG so star positions are identical on every render/hydration.

@@ -1,12 +1,8 @@
-import React from "react";
-import { useIntro } from "../../context/IntroContext";
 import HeroMainText from "./HeroMainText";
-import FHeroImage from "../../assets/images/FHeroImage.png";
+import FHeroImage from "~/assets/images/home/hero.webp";
 import { motion } from "framer-motion";
 
 export default function HeroSection() {
-  const { introReady } = useIntro();
-
   return (
     <section id="hero" className="relative w-full bg-[#1f2b6c] text-white overflow-hidden flex flex-col items-center justify-start pb-8 pt-16 sm:pt-20">
       {/* ── Background Texture ── */}
@@ -21,9 +17,11 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* ── Main Content (Hero Text) ── */}
+      {/* ── Main Content (Hero Text) ──
+          Rendered immediately (also in the SSR HTML) so the <h1> is crawlable and
+          the image below never jumps; the entrance animation is pure CSS. */}
       <div className="relative z-10 w-full flex items-center justify-center">
-        {introReady && <HeroMainText />}
+        <HeroMainText />
       </div>
 
       {/* ── Photo Section: Full Width & Compact Spacing with Core Circle Blur Light ── */}
@@ -75,6 +73,10 @@ export default function HeroSection() {
           <img
             src={FHeroImage}
             alt="IEEE Branch Network Diagram"
+            width={753}
+            height={377}
+            fetchPriority="high"
+            decoding="async"
             style={{
               filter: "drop-shadow(0 0 25px rgba(68, 96, 239, 0.45))",
             }}

@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router';
 
-import IEEE from "../../assets/IEEE.png";
+import IEEE from "~/assets/brand/ieee-logo.png";
 
 // Custom TikTok SVG Icon
 const TikTokIcon: React.FC<{ size?: number; className?: string }> = ({ size = 18, className = "" }) => (
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
           {/* Column 1: Branding Logo & Join Branch Button */}
           <div className="flex flex-col items-start gap-8">
             <div className="flex items-center gap-3">
-              <img src={IEEE} alt="IEEE Logo" className="h-12 sm:h-14 object-contain" />
+              <img src={IEEE} alt="IEEE Logo" width={350} height={350} loading="lazy" decoding="async" className="h-12 sm:h-14 w-auto object-contain" />
               <div className="h-10 w-[2px] bg-white/40" />
               <div>
                 <h3 className="text-white text-lg sm:text-xl font-extrabold tracking-wider leading-tight uppercase">

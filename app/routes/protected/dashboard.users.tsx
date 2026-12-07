@@ -4,7 +4,7 @@ import { deleteUserByIdApi } from "~/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { facultyOptions, governorateOptions } from "~/utils/lists";
-import UserNotFound from "../../../public/UsersNotFound.png";
+import UserNotFound from "~/assets/images/placeholders/empty-state.webp";
 import {
   useAllUsers,
   useCreateUser,

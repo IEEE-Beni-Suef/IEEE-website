@@ -13,6 +13,7 @@ import { useState, useRef, useEffect, type KeyboardEvent } from "react";
 import type { IAiBox, Chat_history_Array } from "~/types";
 import { useChatbot, useResetChat } from "~/hooks/useApi";
 import { motion } from "framer-motion";
+import chatbotAvatar from "~/assets/brand/chatbot-avatar.png";
 
 const boxes: IAiBox[] = [
   {
@@ -176,7 +177,7 @@ const ChatBotCard = ({ setIsOpen }: IProps) => {
       <div className="w-full h-[64px] bg-[#4460EF] flex justify-between items-center px-4 rounded-2xl shrink-0 shadow-md">
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-full bg-white/20 p-1 flex justify-center items-center shrink-0">
-            <img className="w-full h-full object-contain" src="/chatbot.png" alt="IEEE AI Assistant" />
+            <img className="w-full h-full object-contain" src={chatbotAvatar} alt="IEEE AI Assistant" />
           </div>
           <div className="flex flex-col justify-center">
             <h3 className="font-bold text-base text-white leading-tight">

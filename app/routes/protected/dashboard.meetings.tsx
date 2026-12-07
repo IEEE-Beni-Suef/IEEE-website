@@ -27,6 +27,7 @@ import { SuccessModal } from "~/components/Meetings/SuccessModal";
 import type { Meeting } from "~/types";
 import MeetingStatsCard from "~/components/Meetings/MeetingStatsCard";
 import MeetingBox from "~/components/Meetings/MeetingBox";
+import emptyStateImg from "~/assets/images/placeholders/empty-state.webp";
 
 export default function DashboardMeetings() {
   const { isDark } = useTheme();
@@ -379,7 +380,7 @@ export default function DashboardMeetings() {
             No Results Found !!
           </h2>
           <img
-            src="/UsersNotFound.png"
+            src={emptyStateImg}
             alt="No Results Found"
             className="w-72 md:w-96 max-w-full h-auto object-contain transition-transform hover:scale-105 duration-300"
           />

@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 
-import timeImg from "../../assets/images/Events/TimeImage.png";
-import rymImg from "../../assets/images/Events/RYMImage.png";
-import ewImg from "../../assets/images/Events/EnterpreneurshipWeekImage.png";
-import defaultImage from "../../assets/images/heroImage1.png";
+import timeImg from "~/assets/images/events/time.webp";
+import rymImg from "~/assets/images/events/rym.webp";
+import ewImg from "~/assets/images/events/entrepreneurship-week.webp";
+import defaultImage from "~/assets/images/placeholders/image.webp";
 
 export interface EventItem {
   id: string;
@@ -194,7 +194,9 @@ export default function Events() {
                                                     target.src = defaultImage;
                                                 }
                                             }}
-                                            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" 
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                                         />
                                     </div>
                                 </div>
@@ -238,6 +240,8 @@ export default function Events() {
                                                 target.src = defaultImage;
                                             }
                                         }}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                                     />
                                 </div>

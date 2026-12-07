@@ -1,19 +1,19 @@
-import abdelrhmanHafezImg from "~/assets/images/Ambassdors/Abdelrhman Hafez 1.jpg";
-import ahmedElbannaImg from "~/assets/images/Ambassdors/Ahmed M.Elbanaa 1.jpg";
-import aliWasel1Img from "~/assets/images/Ambassdors/Ali Wasel 1.jpg";
-import aliWasel2Img from "~/assets/images/Ambassdors/Ali Wasel 2.jpg";
-import amrGamalImg from "~/assets/images/Ambassdors/Amr Gamal 1.jpg";
-import amrHasanImg from "~/assets/images/Ambassdors/Amr Hasan 1.jpg";
-import emanAhmedImg from "~/assets/images/Ambassdors/Eman Ahmed 1.jpg";
-import khaledTahaImg from "~/assets/images/Ambassdors/Khaled Taha 1.jpg";
-import mennaMahmoudImg from "~/assets/images/Ambassdors/Menna Mahmoud 1.jpg";
-import mohamedDahi1Img from "~/assets/images/Ambassdors/Mohamed Dahi 1.jpg";
-import mohamedDahi2Img from "~/assets/images/Ambassdors/Mohamed Dahi 2.jpg";
-import mohamedSharafImg from "~/assets/images/Ambassdors/Mohamed Sharaf 1.jpg";
-import rahmaElRamady2Img from "~/assets/images/Ambassdors/Rahma El-Ramady 2.jpg";
-import rahmaMahmoud1Img from "~/assets/images/Ambassdors/Rahma Mahmoud 1.jpg";
-import saharEhabImg from "~/assets/images/Ambassdors/Sahar Ehab 1.jpg";
-import youssefKoriemImg from "~/assets/images/Ambassdors/Youssef Koriem 1.jpg";
+import abdelrhmanHafezImg from "~/assets/images/ambassadors/abdelrhman-hafez.webp";
+import ahmedElbannaImg from "~/assets/images/ambassadors/ahmed-elbanna.webp";
+import aliWasel1Img from "~/assets/images/ambassadors/ali-wasel.webp";
+import aliWasel2Img from "~/assets/images/ambassadors/ali-wasel-2.webp";
+import amrGamalImg from "~/assets/images/ambassadors/amr-gamal.webp";
+import amrHasanImg from "~/assets/images/ambassadors/amr-hasan.webp";
+import emanAhmedImg from "~/assets/images/ambassadors/eman-ahmed.webp";
+import khaledTahaImg from "~/assets/images/ambassadors/khaled-taha.webp";
+import mennaMahmoudImg from "~/assets/images/ambassadors/menna-mahmoud.webp";
+import mohamedDahi1Img from "~/assets/images/ambassadors/mohamed-dahi.webp";
+import mohamedDahi2Img from "~/assets/images/ambassadors/mohamed-dahi-2.webp";
+import mohamedSharafImg from "~/assets/images/ambassadors/mohamed-sharaf.webp";
+import rahmaElRamady2Img from "~/assets/images/ambassadors/rahma-el-ramady.webp";
+import rahmaMahmoud1Img from "~/assets/images/ambassadors/rahma-mahmoud.webp";
+import saharEhabImg from "~/assets/images/ambassadors/sahar-ehab.webp";
+import youssefKoriemImg from "~/assets/images/ambassadors/youssef-koriem.webp";
 
 export interface Ambassador {
   id: string;

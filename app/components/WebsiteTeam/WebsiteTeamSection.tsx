@@ -2,14 +2,14 @@ import React from "react";
 import { Users } from "lucide-react";
 import WebsiteTeamCard, { type WebsiteTeamMember } from "./WebsiteTeamCard";
 
-import elshishtawyImg from "~/assets/images/WebsiteTeam/Elshishtawy.jpeg";
-import youssefImg from "~/assets/images/WebsiteTeam/YoussefAlaa.jpg";
-import ahmedElBannaImg from "~/assets/images/WebsiteTeam/Ahmed El-Banna.png";
-import mariemImg from "~/assets/images/WebsiteTeam/Mariem Gamal.png";
-import MosatfaHatem from "~/assets/images/WebsiteTeam/Mostafa Hatem.png";
-import AhmedAbdelkereemImg from "~/assets/images/WebsiteTeam/Ahmed Abdelkereem.png";
+import elshishtawyImg from "~/assets/images/website-team/elshishtawy.webp";
+import youssefImg from "~/assets/images/website-team/youssef-alaa.webp";
+import ahmedElBannaImg from "~/assets/images/website-team/ahmed-el-banna.webp";
+import mariemImg from "~/assets/images/website-team/mariem-gamal.webp";
+import MosatfaHatem from "~/assets/images/website-team/mostafa-hatem.webp";
+import AhmedAbdelkereemImg from "~/assets/images/website-team/ahmed-abdelkereem.webp";
 
-import placeholderImg from "~/assets/images/highBoard/webmaster.png";
+import placeholderImg from "~/assets/images/high-board/webmaster.webp";
 
 
 

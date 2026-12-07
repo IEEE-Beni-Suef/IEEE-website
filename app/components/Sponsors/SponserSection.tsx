@@ -1,9 +1,9 @@
 import React from "react";
 import SponsorCard from "./SponsorCard";
 
-import hashtagImg from "~/assets/images/Sponsors/Hashtag.png";
-import sarapopsImg from "~/assets/images/Sponsors/Sarapops.png";
-import techineImg from "~/assets/images/Sponsors/Techine.png";
+import hashtagImg from "~/assets/images/sponsors/hashtag.webp";
+import sarapopsImg from "~/assets/images/sponsors/sarapops.webp";
+import techineImg from "~/assets/images/sponsors/techine.webp";
 
 export const staticSponsors = [
   {

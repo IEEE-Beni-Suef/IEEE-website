@@ -1,4 +1,5 @@
 import "./ChatMessage.css";
+import chatbotAvatar from "~/assets/brand/chatbot-avatar.png";
 
 interface IProps {
   text: string;
@@ -16,7 +17,7 @@ const ChatMessage = ({ sender, text }: IProps) => {
     >
       {isBot && (
         <div className="w-8 h-8 rounded-full bg-[#4460EF] flex justify-center items-center shrink-0 overflow-hidden shadow-sm">
-          <img className="w-6 h-6 object-contain" src="/chatbot.png" alt="Bot Avatar" />
+          <img className="w-6 h-6 object-contain" src={chatbotAvatar} alt="Bot Avatar" />
         </div>
       )}
 
