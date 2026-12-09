@@ -1,17 +1,17 @@
 import React from "react";
 import CommunityCard from "./CommunityCard";
 
-import csIcon from "~/assets/images/Chapter/CS Icon.svg";
-import csBg from "~/assets/images/Chapter/CS Background.jpeg";
+import csIcon from "~/assets/images/chapters/cs-icon.svg";
+import csBg from "~/assets/images/chapters/cs-bg.webp";
 
-import aessIcon from "~/assets/images/Chapter/AESS Icon.svg";
-import aessBg from "~/assets/images/Chapter/AESS Background.jpeg";
+import aessIcon from "~/assets/images/chapters/aess-icon.svg";
+import aessBg from "~/assets/images/chapters/aess-bg.webp";
 
-import sightIcon from "~/assets/images/Chapter/SIGHT Icon.svg";
-import sightBg from "~/assets/images/Chapter/SIGHT Background.jpeg";
+import sightIcon from "~/assets/images/chapters/sight-icon.svg";
+import sightBg from "~/assets/images/chapters/sight-bg.webp";
 
-import wieIcon from "~/assets/images/Chapter/WIE Icon.svg";
-import wieBg from "~/assets/images/Chapter/WIE backgroud.jpeg";
+import wieIcon from "~/assets/images/chapters/wie-icon.svg";
+import wieBg from "~/assets/images/chapters/wie-bg.webp";
 
 export const OurCommunityGrid: React.FC = () => {
   const cardsData = [

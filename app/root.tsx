@@ -25,17 +25,17 @@ import { queryClient } from "~/config/queryClient";
 
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { IntroProvider } from "./context/IntroContext";
+import montserratLatin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  // The font itself is declared in index.css; preloading the main (latin) file
+  // lets the browser start downloading it before it parses the CSS.
   {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
+    rel: "preload",
+    href: montserratLatin,
+    as: "font",
+    type: "font/woff2",
     crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
   },
 ];
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import defaultAvatar from "~/assets/images/heroImage1.png";
+import defaultAvatar from "~/assets/images/placeholders/image.webp";
 import { Maximize2 } from "lucide-react";
 
 export interface AmbassadorProps {
@@ -35,6 +35,7 @@ export const AmbassadorCard: React.FC<AmbassadorProps> = ({
             onError={() => setImgSrc(defaultAvatar)}
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
 
           {/* IEEE Badge Overlay Top-Right */}

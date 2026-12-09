@@ -15,6 +15,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { z } from "zod";
+import logoLight from "~/assets/brand/ieee-bns-logo-light.png";
+import logoDark from "~/assets/brand/ieee-bns-logo-dark.png";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -151,8 +153,10 @@ const Register = () => {
         {/* Top Logo */}
         <div className="relative z-10 flex items-center gap-3 mb-6">
           <img
-            src="/IEEE BNS LIGHT.png"
+            src={logoLight}
             alt="IEEE BSU Logo"
+            width={44}
+            height={44}
             className="h-10 w-auto object-contain"
           />
           <div>
@@ -268,8 +272,10 @@ const Register = () => {
           <div className="text-center mb-5">
             <div className="flex items-center justify-center gap-3 mb-3">
               <img
-                src="/IEEE BNS DARK .png"
+                src={logoDark}
                 alt="IEEE BSU Logo"
+                width={52}
+                height={52}
                 className="h-10 w-auto object-contain"
               />
               <div className="text-left">

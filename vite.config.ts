@@ -5,6 +5,12 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+  build: {
+    // Never inline images as base64. With SSR an inlined image ends up twice
+    // (in the server-rendered HTML and in the JS bundle) and can't be cached
+    // on its own. Small hashed files are cheap over HTTP/2.
+    assetsInlineLimit: 0,
+  },
   optimizeDeps: {
     // framer-motion & motion are ESM-native — pre-bundling them breaks chunk hashes
     exclude: ["framer-motion", "motion"],

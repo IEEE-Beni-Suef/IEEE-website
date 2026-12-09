@@ -66,6 +66,8 @@ export const CommunityCard: React.FC<CommunityCardProps> = ({
           <img
             src={bgImage}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain object-right opacity-25 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
           />
         </div>
