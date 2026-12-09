@@ -55,7 +55,7 @@ const Navbar = () => {
   // Updated nav items according to design specs
   const navItems = [
     { label: "Home", path: "/" },
-    { label: "Events", path: "/#events" },
+    { label: "Events", path: "/events" },
     { label: "Ch&G", path: "/#chg" },
     { label: "Committees", path: "/#committees" },
     { label: "About", path: "/#about" },
@@ -65,7 +65,7 @@ const Navbar = () => {
   const authNavItems = [
     { label: "Dashboard", path: "/dashboard" },
     { label: "Home", path: "/" },
-    { label: "Events", path: "/#events" },
+    { label: "Events", path: "/events" },
     { label: "Ch&G", path: "/#chg" },
     { label: "Committees", path: "/#committees" },
     { label: "About", path: "/#about" },
@@ -79,7 +79,8 @@ const Navbar = () => {
     if (path.startsWith("/#")) {
       return location.pathname === "/" && location.hash === path.replace("/", "");
     }
-    return location.pathname + location.hash === path || location.pathname === path;
+    // "/events" stays active on event details pages ("/events/<slug>").
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
   const handleNavClick = (path: string) => {
