@@ -8,6 +8,7 @@ import ewImg from "~/assets/images/events/entrepreneurship-week.webp";
 import defaultImage from "~/assets/images/placeholders/image.webp";
 
 export interface EventItem {
+  /** Same as the event slug in app/data/events: cards link to /events/<id>. */
   id: string;
   title: string;
   subtitle?: string;
@@ -19,7 +20,7 @@ export interface EventItem {
 
 const defaultEvents: EventItem[] = [
   {
-    id: "time-event",
+    id: "time",
     title: "T.I.M.E",
     description:
       "T.I.M.E is an event that brings together Technology, Innovation, Management, and Entrepreneurship, offering students an opportunity to explore emerging ideas, broaden their perspectives, and discover new possibilities at the intersection of technology and business.",
@@ -28,7 +29,7 @@ const defaultEvents: EventItem[] = [
     photo: timeImg,
   },
   {
-    id: "rym-event",
+    id: "recode-your-mind",
     title: "RYM",
     subtitle: "Recode Your Mind",
     description:
@@ -36,7 +37,7 @@ const defaultEvents: EventItem[] = [
     photo: rymImg,
   },
   {
-    id: "entrepreneurship-week",
+    id: "ieee-entrepreneurship-week",
     title: "IEEE Entrepreneurship Week",
     description:
       "IEEE Beni Suef Student Branch participated in IEEE Entrepreneurship Week, an opportunity to explore entrepreneurship, exchange ideas, and connect with fellow IEEE members. The experience encouraged learning, collaboration, and exposure to new perspectives on innovation and entrepreneurial thinking.",
@@ -169,7 +170,7 @@ export default function Events() {
                                         {/* Discover CTA Button */}
                                         <div className="pt-3">
                                             <Link 
-                                                to={`/article/${event.id}`} 
+                                                to={`/events/${event.id}`} 
                                                 className="flex items-center justify-center gap-2 w-full bg-[#5A10A5] text-white text-xs sm:text-sm md:text-base font-semibold py-2.5 sm:py-3 rounded-full hover:bg-[#480D84] transition-all duration-200 shadow-md hover:shadow-purple-500/30 hover:scale-[1.02] active:scale-95"
                                             >
                                                 Discover
@@ -269,7 +270,7 @@ export default function Events() {
                                 {/* Discover CTA Button */}
                                 <div className="pt-3 w-full">
                                     <Link
-                                        to={`/article/${event.id}`}
+                                        to={`/events/${event.id}`}
                                         className="flex items-center justify-center gap-2 w-full bg-[#5A10A5] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-full hover:bg-[#480D84] active:scale-95 transition-all duration-200 shadow-md shadow-purple-900/10 hover:shadow-purple-500/30"
                                     >
                                         Discover
